@@ -1,7 +1,7 @@
 id=ax_gaming_optimizer
 name=AX Gaming Optimizer
-version=0.1.0
-versionCode=100
+version=0.2.0
+versionCode=200
 author=MudahDI
-description=Safe gaming controls for AxManager shell mode. Reversible display refresh-rate control and device diagnostics.
+description=AxManager shell-mode gaming diagnostics and supported Android GameManager controls.
 axeronPlugin=30000
