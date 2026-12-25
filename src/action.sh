@@ -1,0 +1,15 @@
+#!/system/bin/sh
+MODDIR=$(dirname "$0")
+echo "AX Gaming Optimizer 0.1.0"
+echo "Mode: AxManager shell"
+echo "Identity: $(id)"
+echo "Device: $(getprop ro.product.device)"
+echo "Model: $(getprop ro.product.model)"
+echo "Android: $(getprop ro.build.version.release) (API $(getprop ro.build.version.sdk))"
+echo "SoC: $(getprop ro.hardware)"
+echo "CPU online: $(cat /sys/devices/system/cpu/online 2>/dev/null)"
+echo "CPU governor: $(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor 2>/dev/null)"
+echo "Thermal status: $(dumpsys thermalservice 2>/dev/null | grep -m1 -E 'Current Thermal|Thermal Status|mStatus')"
+echo "Refresh peak: $(settings get system peak_refresh_rate)"
+echo "Refresh min: $(settings get system min_refresh_rate)"
+echo "No CPU/GPU/thermal tuning is applied automatically."
