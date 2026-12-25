@@ -1,20 +1,43 @@
 import { exec } from "ax://axeron.js/";
-const info=JSON.parse(ksu.moduleInfo());
-const cwd=info.moduleDir;
-const $=id=>document.getElementById(id);
-async function run(command,target){
-  target.textContent="Menjalankan...";
-  try{
-    const r=await exec(command,{cwd});
-    target.textContent=(r.stdout||"")+(r.stderr?"\n"+r.stderr:"");
-    return r;
-  }catch(e){target.textContent=String(e);return null;}
+
+const moduleInfo = JSON.parse(ksu.moduleInfo());
+const cwd = moduleInfo.moduleDir;
+const $ = (id) => document.getElementById(id);
+
+function getPackage() {
+  const value = $("package").value.trim();
+  if (!/^[A-Za-z0-9_]+(?:\\.[A-Za-z0-9_]+)+$/.test(value)) {
+    $("game-output").textContent = "Package tidak valid. Gunakan nama package Android.";
+    return null;
+  }
+  return value;
 }
-async function displayStatus(){
-  const r=await run("sh ./display.sh status",$("display-output"));
-  if(r) $("display-state").textContent=r.stdout.includes("saved_state=present")?"Konfigurasi tersimpan":"Status terbaca";
+
+async function run(command, target) {
+  target.textContent = "Menjalankan...";
+  try {
+    const result = await exec(command, { cwd });
+    const output = (result.stdout || "") + (result.stderr ? "\\n" + result.stderr : "");
+    target.textContent = output || (result.errno === 0 ? "Selesai." : "Perintah gagal tanpa keluaran.");
+    return result;
+  } catch (error) {
+    target.textContent = String(error);
+    return null;
+  }
 }
-$("apply").addEventListener("click",async()=>{await run("sh ./display.sh apply",$("display-output"));await displayStatus();});
-$("restore").addEventListener("click",async()=>{await run("sh ./display.sh restore",$("display-output"));await displayStatus();});
-$("refresh").addEventListener("click",()=>run("sh ./action.sh",$("diagnostics")));
-displayStatus();
+
+$("inspect").addEventListener("click", () => {
+  const pkg = getPackage();
+  if (pkg) run("sh ./game-mode.sh inspect " + pkg, $("game-output"));
+});
+$("apply").addEventListener("click", () => {
+  const pkg = getPackage();
+  if (pkg) run("sh ./game-mode.sh performance " + pkg, $("game-output"));
+});
+$("restore").addEventListener("click", () => {
+  const pkg = getPackage();
+  if (pkg) run("sh ./game-mode.sh restore " + pkg, $("game-output"));
+});
+$("diagnose").addEventListener("click", () => run("sh ./diagnostics.sh", $("diagnostics")));
+
+$("bridge").textContent = typeof Axeron !== "undefined" ? "Axeron API siap" : "Axeron API tidak terdeteksi";
