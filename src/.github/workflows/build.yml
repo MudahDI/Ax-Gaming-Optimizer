@@ -1,0 +1,22 @@
+name: Build AX Gaming Optimizer
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package plugin
+        run: |
+          mkdir -p dist
+          cd src
+          zip -r ../dist/AX-Gaming-Optimizer-$GITHUB_REF_NAME.zip module.prop action.sh display.sh webroot README.md
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AX-Gaming-Optimizer
+          path: dist/*.zip
