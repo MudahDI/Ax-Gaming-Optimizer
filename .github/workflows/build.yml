@@ -14,15 +14,16 @@ jobs:
       - name: Validate shell scripts
         run: |
           sh -n src/action.sh
-          sh -n src/display.sh
+          sh -n src/diagnostics.sh
+          sh -n src/game-mode.sh
       - name: Package plugin
         run: |
           mkdir -p dist
           cd src
-          zip -r ../dist/AX-Gaming-Optimizer-0.1.0.zip module.prop action.sh display.sh webroot README.md
+          zip -r ../dist/AX-Gaming-Optimizer-0.2.0.zip module.prop action.sh diagnostics.sh game-mode.sh webroot README.md
       - name: Upload ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: AX-Gaming-Optimizer-0.1.0
+          name: AX-Gaming-Optimizer-0.2.0
           path: dist/*.zip
           retention-days: 30
