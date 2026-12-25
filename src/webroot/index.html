@@ -1,17 +1,41 @@
 <!doctype html>
-<html lang="id"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AX Gaming Optimizer</title>
-<link rel="stylesheet" href="/internal/insets.css"><link rel="stylesheet" href="/internal/colors.css"><link rel="stylesheet" href="style.css">
-</head><body>
-<header><div class="eyebrow">AX MANAGER / SHELL MODE</div><h1>AX Gaming Optimizer</h1><p>Kontrol aman. Perubahan dapat dipulihkan.</p></header>
+<link rel="stylesheet" href="/internal/insets.css">
+<link rel="stylesheet" href="/internal/colors.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="eyebrow">AX MANAGER / SHELL MODE</div>
+  <h1>AX Gaming Optimizer</h1>
+  <p>Kontrol hanya dijalankan jika perangkat dan game mendukungnya.</p>
+</header>
 <main>
-<section class="panel"><div class="section-head"><h2>Display</h2><span id="display-state">Memuat...</span></div>
-<p>Atur preferensi refresh rate ke 120Hz. Jika sistem menolak, nilai awal dipulihkan otomatis.</p>
-<div class="actions"><button id="apply">Aktifkan 120Hz</button><button id="restore" class="secondary">Pulihkan</button></div>
-<pre id="display-output">Menunggu...</pre></section>
-<section class="panel"><div class="section-head"><h2>Diagnostik</h2><button id="refresh" class="secondary small">Periksa</button></div>
-<pre id="diagnostics">Tekan Periksa untuk membaca kondisi perangkat.</pre></section>
-<section class="note"><b>Batasan</b><p>Tidak mengubah governor CPU, GPU, thermal, voltase, atau proses aplikasi. Game mode Android dapat tidak didukung oleh sebagian game.</p></section>
-</main><footer>AX Gaming Optimizer 0.1.0</footer><script type="module" src="app.js"></script>
-</body></html>
+  <section class="panel">
+    <div class="section-head"><h2>Game Manager</h2><span id="bridge">Memeriksa API</span></div>
+    <label for="package">Package game</label>
+    <input id="package" type="text" placeholder="contoh: com.example.game" autocomplete="off" spellcheck="false">
+    <div class="actions">
+      <button id="inspect" class="secondary">Periksa dukungan</button>
+      <button id="apply">Mode Performance</button>
+    </div>
+    <button id="restore" class="secondary wide">Pulihkan mode awal</button>
+    <pre id="game-output">Masukkan package game, lalu periksa dukungan.</pre>
+  </section>
+  <section class="panel">
+    <div class="section-head"><h2>Diagnostik perangkat</h2><button id="diagnose" class="secondary small">Jalankan</button></div>
+    <pre id="diagnostics">Belum dijalankan.</pre>
+  </section>
+  <section class="note">
+    <b>Batasan shell tanpa root</b>
+    <p>Tidak dapat mengunci frekuensi CPU/GPU, mengubah governor, mengendalikan thermal, atau memaksa mode yang ditolak game. GameManager hanya digunakan bila mode performance memang tersedia.</p>
+  </section>
+</main>
+<footer>AX Gaming Optimizer 0.2.0</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
