@@ -16,6 +16,9 @@ jobs:
           sh -n src/action.sh
           sh -n src/diagnostics.sh
           sh -n src/game-mode.sh
+          sh -n tests/game-mode-mock.sh
+      - name: Test GameManager logic
+        run: sh tests/game-mode-mock.sh
       - name: Package plugin
         run: |
           mkdir -p dist
