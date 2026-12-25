@@ -1,19 +1,11 @@
-# AX Gaming Optimizer
+# AX Gaming Optimizer 0.2.0
 
-AxManager plugin for shell mode, targeting server API 30000 (AxManager 3.0+).
+AxManager 3.0+ shell-mode plugin.
 
-## Features
+Features:
 - Read-only device diagnostics.
-- Reversible 120Hz preference toggle through Android Settings API.
-- Saves previous peak/min refresh settings before applying.
-- Attempts rollback if verification fails.
-- No root required.
+- Inspect Android GameManager support for a selected package.
+- Apply Performance mode only when listed as available.
+- Save the previous mode and verify both apply and restore operations.
 
-## Safety
-Does not modify CPU/GPU governors, thermal policy, voltage, kernel nodes, app processes, or game data. Android may override refresh preferences; 120Hz is a request, not a guaranteed active display mode.
-
-## Install
-Install the ZIP from AxManager Plugins and re-ignite. Open WebUI.
-
-## Restore
-Use Pulihkan in WebUI before uninstalling. Installation and boot do not alter settings.
+No root-only tuning, thermal overrides, process killing, game-data edits, boot scripts, or persistent background loops are included. See the repository README and docs/FEATURE_MATRIX.md for limitations.
