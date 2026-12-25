@@ -6,7 +6,7 @@ const $ = (id) => document.getElementById(id);
 
 function getPackage() {
   const value = $("package").value.trim();
-  if (!/^[A-Za-z0-9_]+(?:\\.[A-Za-z0-9_]+)+$/.test(value)) {
+  if (!/^[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)+$/.test(value)) {
     $("game-output").textContent = "Package tidak valid. Gunakan nama package Android.";
     return null;
   }
@@ -17,7 +17,7 @@ async function run(command, target) {
   target.textContent = "Menjalankan...";
   try {
     const result = await exec(command, { cwd });
-    const output = (result.stdout || "") + (result.stderr ? "\\n" + result.stderr : "");
+    const output = (result.stdout || "") + (result.stderr ? "\n" + result.stderr : "");
     target.textContent = output || (result.errno === 0 ? "Selesai." : "Perintah gagal tanpa keluaran.");
     return result;
   } catch (error) {
