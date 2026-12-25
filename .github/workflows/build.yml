@@ -2,6 +2,7 @@ name: Build AX Gaming Optimizer
 on:
   workflow_dispatch:
   push:
+    branches: ["**"]
     tags: ["v*"]
 permissions:
   contents: read
