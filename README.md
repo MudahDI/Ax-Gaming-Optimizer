@@ -1,39 +1,26 @@
 # AX Gaming Optimizer
 
-Device-targeted, non-root gaming optimizer for Nubia Neo 2 5G (Z2352N).
+Target project: Nubia Neo 2 5G (Z2352N), Android 13, platform ums9620_2h10, AxManager 3.0.0.r509, shell UID 2000 without root.
 
-## Target environment
-- Device: Nubia Neo 2 5G
-- Model: Z2352N
-- Android: 13
-- Platform: ums9620_2h10
-- Execution context: shell UID 2000 (no root)
-- AxManager: 3.0.0.r509
+## Current implementation: 0.2.0
 
-## Project rules
-- Only expose operations verified on the target device.
-- Every setting change must have a reversible restore path.
-- Never claim FPS gains without repeatable measurements.
-- Do not disable thermal protections or force unsupported Game Mode APIs.
-- Do not kill user apps, alter game data, or write undocumented kernel nodes.
-- Prefer explicit manual toggles over persistent background services.
+- Read-only device diagnostics.
+- Inspect Android GameManager's current and available modes for a package.
+- Apply Performance mode only if the game reports it as supported.
+- Save the previous mode, verify the change, and provide a restore action.
+- No boot scripts, persistent loops, or automatic changes at installation.
 
-## Current verified constraints
-- Android Game Mode exists, but Performance mode is not supported by every game.
-- Genshin Impact rejected the Performance mode request in the supplied device test.
-- Display modes observed: 1080x2400 at 60 Hz and 120 Hz.
-- CPU governors reported as schedutil.
-- Thermal HAL 2.0 was connected; thermal status was 0 during diagnostics.
+## Why the old reference tweaks are not copied
 
-## Development status
-Initial repository scaffold. No optimization is considered implemented until its command, permission, effect, and restore behavior are verified on Z2352N.
+The supplied CMDLite archive includes root-only kernel writes, thermal overrides, battery-control writes, app/process killing, game-data modification, and broad network/system changes. Those operations are not appropriate for a shell UID 2000 plugin and several can destabilize or damage the device. They are excluded.
 
-## Planned modules
-1. Device diagnostics and capability detection.
-2. Reversible display refresh-rate profile.
-3. Per-game Android Game Mode integration with support detection.
-4. Safe system/UI tuning only where measurable and reversible.
-5. Benchmark log and before/after comparison.
+CPU/GPU clock tuning, governor changes, thermal policy control, and guaranteed FPS gains are not claimed. GameManager support differs by game. If a package does not list Performance mode, AX will not force it.
 
-## Safety
-AX Gaming Optimizer will not bypass Android thermal safeguards, request root-only access, or advertise unsupported hardware controls.
+## Validation status
+
+- Shell syntax: checked locally.
+- GameManager logic: tested with mocked command responses, including supported, unsupported, restore, and invalid-package paths.
+- AxManager WebUI and real-device behavior on Z2352N: not yet verified.
+- No FPS improvement claim is made.
+
+See [feature matrix](docs/FEATURE_MATRIX.md) and [device test plan](docs/TEST_PLAN.md).
